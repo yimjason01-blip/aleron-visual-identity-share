@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aleron MD · Warmth study</title>
+<style>
+@font-face{font-family:'PolySans';src:url('fonts/PolySans-Neutral.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'PolySans';src:url('fonts/PolySans-Median.ttf') format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:'PolySans';src:url('fonts/PolySans-Bulky.ttf') format('truetype');font-weight:700;font-display:swap}
+:root{
+  --paper:#FAF7F2; --oat:#F3EBDD; --ink:#1D1B18; --cream:#F5F1E8;
+  --sun:#F6B53A; --sun-text:#6B4400; --lake:#1B4560; --sky:#C6E0EE; --ember:#A4452C; --slate:#3F485B;
+  --hair:rgba(29,27,24,.12);
+  --voice:'PolySans','Hanken Grotesk',-apple-system,BlinkMacSystemFont,sans-serif;
+  --audit:'Space Mono',ui-monospace,Menlo,monospace;
+  --max:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--voice);font-size:17px;line-height:1.5}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+header.top{display:flex;justify-content:space-between;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--hair);font-size:14px;color:var(--slate)}
+.lockup{font-weight:400;font-size:22px;letter-spacing:-.03em;color:var(--ink)}
+.lockup sup{font-family:var(--audit);font-size:.44em;letter-spacing:0;vertical-align:.95em;margin-left:.06em;color:var(--sun-text)}
+section{padding:72px 0;border-bottom:1px solid var(--hair)}
+.label{font-size:14px;font-weight:500;color:var(--sun-text);margin-bottom:14px}
+h1{font-weight:500;font-size:clamp(40px,7vw,80px);line-height:1.02;letter-spacing:-.035em;max-width:14ch}
+h2{font-weight:500;font-size:clamp(30px,4.4vw,48px);line-height:1.06;letter-spacing:-.03em;max-width:20ch}
+h3{font-weight:500;font-size:21px;line-height:1.25;letter-spacing:-.01em}
+.lead{font-size:clamp(19px,2.2vw,23px);line-height:1.4;max-width:34em;margin-top:22px}
+.abstract{font-size:18px;max-width:36em;margin-top:18px;color:#2b2925}
+.small{font-size:14px;color:var(--slate)}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:820px){.g2,.g3{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,1fr)}section{padding:52px 0}}
+
+/* hero */
+.hero{padding:64px 0 72px}
+.hero .strip{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-top:40px;height:min(46vw,420px)}
+.hero .strip div{border-radius:16px;overflow:hidden}
+@media(max-width:820px){.hero .strip{grid-template-columns:1fr 1fr;height:auto}.hero .strip div{aspect-ratio:4/3}.hero .strip div:first-child{grid-column:1/-1}}
+.keeps{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:28px}
+.keeps span{background:var(--oat);border-radius:999px;padding:6px 14px;font-size:15px}
+
+/* diagnosis */
+.cause{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px;padding:36px 0;border-top:1px solid var(--hair)}
+.cause:first-of-type{border-top:0}
+.cause p{margin-top:10px;max-width:30em}
+.cause .n{font-size:14px;color:var(--slate);margin-bottom:6px}
+.thumbs{display:grid;gap:8px;grid-template-columns:repeat(4,1fr)}
+.thumbs.t3{grid-template-columns:repeat(3,1fr)}
+.thumbs.t2{grid-template-columns:repeat(2,1fr)}
+.thumbs div{aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:var(--oat)}
+.thumbs.wide div{aspect-ratio:16/11}
+.thumbs.top img{object-position:top}
+@media(max-width:820px){.cause{grid-template-columns:1fr;gap:16px}}
+
+/* references */
+.ref{background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.ref .pics{display:grid;grid-template-columns:1.4fr 1fr;gap:3px;height:220px}
+.ref .pics div{overflow:hidden}
+.ref .body{padding:18px 20px 22px}
+.ref .chips{display:flex;gap:6px;margin:10px 0 12px}
+.ref .chips i{width:22px;height:22px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.ref p{font-size:16px}
+.shared{margin-top:32px;background:var(--sun);border-radius:18px;padding:26px 28px;font-size:clamp(19px,2.2vw,23px);line-height:1.35;font-weight:500;letter-spacing:-.01em}
+
+/* color */
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+@media(max-width:820px){.swatches{grid-template-columns:repeat(2,1fr)}}
+.sw{border-radius:16px;overflow:hidden;background:#fff}
+.sw .c{height:120px;display:flex;align-items:flex-end;padding:12px 14px;font-size:22px;font-weight:500}
+.sw .m{padding:12px 14px 14px;font-size:14px;line-height:1.4}
+.sw .m b{font-weight:500;font-size:16px;display:block}
+.tag{display:inline-block;font-size:12px;font-weight:500;border-radius:999px;padding:2px 9px;margin-top:6px}
+.tag.kept{background:var(--oat);color:#4E4A43}
+.tag.new{background:var(--sky);color:var(--lake)}
+.tag.repl{background:#FBE3B4;color:var(--sun-text)}
+.retired{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+.retired .r{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--slate)}
+.retired .r i{width:26px;height:26px;border-radius:7px;position:relative;overflow:hidden}
+.retired .r i:after{content:'';position:absolute;left:-4px;right:-4px;top:50%;height:2px;background:var(--paper);transform:rotate(-45deg)}
+.compare{display:grid;grid-template-columns:110px 1fr;gap:10px 16px;align-items:center;margin-top:40px}
+.bar{display:flex;height:54px;border-radius:12px;overflow:hidden}
+.bar i{display:block;height:100%}
+.ramp{height:220px;border-radius:16px;margin-top:10px}
+.measure{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+.measure td{padding:10px 0;border-top:1px solid var(--hair);vertical-align:middle}
+.measure td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.pair{display:inline-flex;align-items:center;justify-content:center;width:64px;height:30px;border-radius:8px;font-weight:500;font-size:14px;margin-right:12px}
+.rules{margin-top:26px;display:grid;gap:10px;max-width:40em}
+.rules li{list-style:none;padding-left:22px;position:relative}
+.rules li:before{content:'';position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:3px;background:var(--sun)}
+
+/* imagery */
+.shotlist{counter-reset:s;display:grid;gap:14px;margin-top:20px}
+.shotlist li{list-style:none;background:#fff;border-radius:14px;padding:16px 18px 16px 54px;position:relative;font-size:16px}
+.shotlist li:before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:14px;width:24px;height:24px;border-radius:50%;background:var(--sky);color:var(--lake);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.gallery figure{border-radius:12px;overflow:hidden;background:var(--oat)}
+.gallery figure div{aspect-ratio:4/3}
+.gallery figcaption{font-size:13px;padding:8px 10px;color:#4E4A43}
+@media(max-width:820px){.gallery{grid-template-columns:repeat(2,1fr)}}
+.note{margin-top:18px;background:var(--oat);border-radius:14px;padding:16px 18px;font-size:15px;max-width:44em}
+
+/* applied */
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:28px;align-items:start}
+.ba>div{min-width:0}
+@media(max-width:900px){.ba{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}.app{padding:22px 18px}}
+.ba .k{font-size:14px;font-weight:500;color:var(--slate);margin-bottom:8px}
+.ba .before img{height:auto;border-radius:14px;border:1px solid var(--hair)}
+.frame{border-radius:14px;overflow:hidden;border:1px solid var(--hair);background:var(--paper)}
+
+/* after: landing */
+.landwrap{container-type:inline-size}
+.land{position:relative;aspect-ratio:1848/980;background:var(--paper);display:grid;grid-template-columns:44% 56%}
+.land .txt{padding:5.5% 5.5% 6.5%;display:flex;flex-direction:column;justify-content:space-between}
+.land .nav{display:flex;align-items:center;justify-content:space-between}
+.land .nav .lockup{font-size:clamp(16px,1.7vw,20px)}
+.land .nav a{font-size:clamp(12px,1.05vw,13px);color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--sun)}
+.land h4{font-weight:500;font-size:max(20px,5.6cqw);line-height:1.02;letter-spacing:-.035em}
+.land .sub{font-size:clamp(12px,1.15vw,14px);margin-top:.8em;max-width:24em;color:#2b2925}
+.land .cta{display:flex;gap:10px;margin-top:1.3em;flex-wrap:wrap}
+.btn{display:inline-block;border-radius:999px;font-weight:500;font-size:clamp(12px,1.1vw,14px);padding:.75em 1.3em;text-decoration:none}
+.btn.sun{background:var(--sun);color:var(--ink)}
+.btn.line{box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
+.land .pic{overflow:hidden;border-radius:0 0 0 28px}
+.land .pic img{object-position:60% 30%}
+
+/* after: app */
+.app{container-type:inline-size;background:var(--paper);padding:5% 6%;font-size:14px}
+.app .row1{display:flex;justify-content:space-between;align-items:center}
+.app .row1 .lockup{font-size:18px}
+.app .who{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--slate)}
+.app .who i{width:26px;height:26px;border-radius:50%;background:var(--sky);display:flex;align-items:center;justify-content:center;font-style:normal;color:var(--lake);font-weight:500;font-size:12px}
+.app h5{font-weight:500;font-size:clamp(22px,2.6vw,30px);letter-spacing:-.03em;margin-top:22px}
+.app .meta{font-size:13px;color:var(--slate);margin-top:4px}
+.one{background:var(--sun);border-radius:18px;padding:18px 20px;margin-top:18px}
+.one .l{font-size:13px;font-weight:500}
+.one .t{font-size:clamp(17px,1.9vw,21px);font-weight:500;line-height:1.25;letter-spacing:-.01em;margin-top:6px}
+.one a{display:inline-block;margin-top:10px;font-size:13px;color:var(--ink);font-weight:500;text-decoration:none;border-bottom:1.5px solid var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.card{background:#fff;border-radius:16px;padding:16px 18px}
+.card .l{font-size:13px;color:var(--slate)}
+.card .v{font-size:15px;margin-top:6px;line-height:1.4}
+.lab{display:grid;grid-template-columns:1fr auto auto;gap:4px 12px;align-items:baseline;padding:9px 0;border-top:1px solid var(--hair);font-size:14px}
+.lab:first-of-type{border-top:0}
+.lab .num{font-variant-numeric:tabular-nums;font-weight:500;text-align:right}
+.lab .num small{font-weight:400;color:var(--slate);font-size:12px}
+.lab .chg{font-size:12px;font-weight:500;color:var(--lake);background:var(--sky);border-radius:999px;padding:1px 8px}
+.lab .chg.haz{color:var(--ink);background:transparent;box-shadow:inset 0 0 0 1.5px var(--ember);padding-left:20px;position:relative}
+.lab .chg.haz:before{content:'';position:absolute;left:8px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--ember)}
+.course{display:block;width:100%;height:60px;margin-top:6px}
+
+/* after: member card */
+.cardstage{background:var(--oat);display:flex;align-items:center;justify-content:center;gap:4%;padding:7% 4%;aspect-ratio:1848/710}
+.mcard{width:42%;aspect-ratio:85.6/54;border-radius:5.5% / 8.7%;position:relative;padding:5.5% 6%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 14px 34px rgba(29,27,24,.14)}
+.mcard.s{background:var(--sun);color:var(--ink)}
+.mcard.l{background:var(--lake);color:var(--cream)}
+.mcard .lockup{font-size:clamp(16px,1.6vw,20px);color:inherit}
+.mcard.l .lockup sup{color:var(--sun)}
+.mcard.s .lockup sup{color:var(--ink)}
+.mcard .nm{font-size:clamp(12px,1.2vw,15px);font-weight:500}
+.mcard .since{font-size:clamp(12px,.95vw,12px);opacity:.8;margin-top:2px}
+.mcard .dot{position:absolute;right:7%;top:12%;width:9%;aspect-ratio:1;border-radius:50%;background:var(--sun)}
+.mcard.s .dot{background:var(--lake)}
+@media(max-width:600px){.cardstage{flex-direction:column;aspect-ratio:auto;gap:18px;padding:28px}.mcard{width:80%}}
+
+.decide{display:grid;gap:14px;margin-top:26px}
+.decide div{background:#fff;border-radius:16px;padding:18px 20px}
+.decide b{font-weight:500}
+footer{padding:40px 0 60px;font-size:14px;color:var(--slate)}
+
+.land .cta{gap:1.2cqw;margin-top:4cqw}
+.land .btn{font-size:max(12px,1.7cqw);padding:.75em 1.25em}
+@container (max-width:640px){.two{grid-template-columns:minmax(0,1fr)!important}}
+.lab{grid-template-columns:minmax(0,1fr) auto 9.4em}
+.lab .chg{justify-self:end;white-space:nowrap}
+
+@container (max-width:520px){.land{grid-template-columns:1fr;aspect-ratio:auto}.land .pic{aspect-ratio:4/3;border-radius:0}.land .txt{gap:20px;padding:20px}.land h4{font-size:30px}.land .btn{font-size:14px}.land .cta{gap:8px;margin-top:16px}}
+
+@media(max-width:600px){header.top{flex-direction:column;align-items:flex-start;gap:6px}}
+
+.one .t,.card .v,h1,h2,.land h4{text-wrap:balance}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><span class="lockup">aleron<sup>MD</sup></span><span>Warmth study · Directional draft · Dec 5, 2026</span></header>
+
+  <section class="hero">
+    <div class="label">The test</div>
+    <h1>Happy and excited to act on my future.</h1>
+    <p class="lead">Every surface should pass that test. The thinking behind Aleron holds. What changes is the temperature: the time of day we live in, who is in the frame, and the colors around them.</p>
+    <div class="strip">
+      <div><img src="img/keep-oaxaca.jpg" alt="Couple in their sixties laughing over fresh mango at a market"></div>
+      <div><img src="img/keep-crew.jpg" alt="Friends laughing at a ski hut on a bright day"></div>
+      <div><img src="img/keep-rain.jpg" alt="Father and daughter laughing in the rain"></div>
+    </div>
+    <div class="keeps">
+      <span>Keeps: some of your best days are still ahead</span><span>Navigation intelligence</span><span>Show your work</span><span>Units on every number</span><span>Paper and ink</span><span>PolySans</span>
+    </div>
+  </section>
+
+  <section id="diagnosis">
+    <div class="label">01 · Where the cold comes from</div>
+    <h2>Four things make it feel like a club instead of a good day.</h2>
+
+    <div class="cause" style="margin-top:28px">
+      <div><div class="n">1</div><h3>The clock stops before sunrise.</h3><p>The system is set at 5 a.m.: the dawn fade, pre-dawn indigo, people as silhouettes against a low sun. Beautiful, but it is the hour before anything happens.</p></div>
+      <div class="thumbs t3"><div><img src="img/cold-dawn.jpg" alt="Silhouette walking a beach at dawn"></div><div><img src="img/cold-surfer.jpg" alt="Surfer silhouette at low sun"></div><div><img src="img/cold-overlook.jpg" alt="Lone figure above a sea of fog"></div></div>
+    </div>
+    <div class="cause">
+      <div><div class="n">2</div><h3>The instrument wins the surface.</h3><p>Our own deck calls it "a cold, exact instrument register." Gunmetal and navy carry the landing weave, the app and the card. Small mono labels sit on everything.</p></div>
+      <div class="thumbs t2 wide top"><div><img src="img/b-app.jpg" alt="Current app in navy"></div><div><img src="img/b-card.jpg" alt="Current navy member card"></div></div>
+    </div>
+    <div class="cause">
+      <div><div class="n">3</div><h3>Luxury cues read as exclusive.</h3><p>A private plane, an infinity pool, a gold ring, a hillside resort, a black member card, a button that says Apply. Each says "for the few," which is the opposite of excited.</p></div>
+      <div class="thumbs"><div><img src="img/cold-pilot.jpg" alt="Private plane at sunset"></div><div><img src="img/cold-pool.jpg" alt="Infinity pool"></div><div><img src="img/cold-ring.jpg" alt="Gold ring close-up"></div><div><img src="img/cold-resort.jpg" alt="Hillside resort"></div></div>
+    </div>
+    <div class="cause">
+      <div><div class="n">4</div><h3>People are mostly alone.</h3><p>Our photography rule asks for one person, absorbed, emotion never required. It makes quiet, serious frames. Joy usually needs company and a reason to laugh.</p></div>
+      <div class="thumbs"><div><img src="img/cold-kitchen.jpg" alt="Man alone in a dark kitchen"></div><div><img src="img/cold-swim.jpg" alt="Man alone after a cold swim"></div><div><img src="img/cold-runner.jpg" alt="Runner alone at dawn"></div><div><img src="img/cold-canyon.jpg" alt="Woman alone in a canyon"></div></div>
+    </div>
+  </section>
+
+  <section id="references">
+    <div class="label">02 · Style references</div>
+    <h2>High-end and happy. Six brands that hold both.</h2>
+    <p class="abstract">Patagonia is one example, not the template. Each brand below is premium, smart and trusted, and each one makes you feel good about doing something.</p>
+    <div class="grid g3" style="margin-top:32px">
+      <div class="ref"><div class="pics"><div><img src="https://storage.rainbrand.com/storage/v1/object/public/public-assets/brand-guidelines/patagonia/f0ce7ee6-9de1-5456-91b9-5d04f4183389/images/09c7251e-7fe3-4968-b338-ecb3b84e004d.webp" alt="Patagonia: kids on shoulders at the beach"></div><div><img src="https://storage.rainbrand.com/storage/v1/object/public/public-assets/brand-guidelines/patagonia/f0ce7ee6-9de1-5456-91b9-5d04f4183389/images/be692ef9-e850-4d74-b3a1-cba746fb1e1b.webp" alt="Patagonia: three friends in pink"></div></div>
+        <div class="body"><h3>Patagonia</h3><div class="chips"><i style="background:#FA4616"></i><i style="background:#003DA5"></i><i style="background:#000"></i><i style="background:#fff"></i></div><p>Real weather, real people, a laugh in the rain. Quality shown through use, never through polish.</p></div></div>
+      <div class="ref"><div class="pics"><div><img src="https://storage.rainbrand.com/storage/v1/object/public/public-assets/brand-guidelines/rivian/5d638b6f-d8e3-5ad0-9503-032c8a8ddfd6/images/0c299e79-d119-4c3d-8a62-2b6d34d8c488.webp" alt="Rivian: truck in open desert light"></div><div><img src="https://storage.rainbrand.com/storage/v1/object/public/public-assets/brand-guidelines/rivian/5d638b6f-d8e3-5ad0-9503-032c8a8ddfd6/images/3e7e27f1-aa4d-4925-acc2-81d186bc82f7.webp" alt="Rivian: driver grinning"></div></div>
+        <div class="body"><h3>Rivian</h3><div class="chips"><i style="background:#FFAC00"></i><i style="background:#151515"></i><i style="background:#F2F2F2"></i></div><p>Serious technology made optimistic. One bright yellow carries the personality; the product feels built for weekends.</p></div></div>
+      <div class="ref"><div class="pics"><div><img src="https://storage.rainbrand.com/storage/v1/object/public/public-assets/brand-guidelines/airbnb/766852bb-8f4c-5e1a-95aa-b04b25bd30ce/images/c3220dd7-f731-4af2-a334-48e3b861efaf.webp" alt="Airbnb: friends at an outdoor table"></div><div><img src="https://storage.rainbrand.com/storage/v1/object/public/public-assets/brand-guidelines/airbnb/766852bb-8f4c-5e1a-95aa-b04b25bd30ce/images/ca24e9ac-c497-4f70-aefd-1aed882806af.webp" alt="Airbnb: making something together in a workshop"></div></div>
+        <div class="body"><h3>Airbnb</h3><div class="chips"><i style="background:#FF385C"></i><i style="background:#222"></i><i style="background:#F7F7F7"></i></div><p>Belonging. People doing things together in places with texture, written in a welcoming, plain voice.</p></div></div>
+      <div class="ref"><div class="pics"><div><img src="https://storage.rainbrand.com/storage/v1/object/public/public-assets/brand-guidelines/oura/4ea427f7-5bd3-5ed4-b48c-94727461080d/images/f69ffa9d-534c-4e90-b55a-3aaa7f1f7fc1.webp" alt="Oura: hands behind head in the sun"></div><div><img src="https://storage.rainbrand.com/storage/v1/object/public/public-assets/brand-guidelines/oura/4ea427f7-5bd3-5ed4-b48c-94727461080d/images/500fcb5e-0c75-4835-82a4-2a6044adadf3.webp" alt="Oura: hands held"></div></div>
+        <div class="body"><h3>Oura</h3><div class="chips"><i style="background:#F7F1E8"></i><i style="background:#4A4741"></i><i style="background:#2A72DE"></i></div><p>Our nearest category neighbor that got warm: sand grounds, skin and sun. Health data made personal, never clinical.</p></div></div>
+      <div class="ref"><div class="pics"><div><img src="https://storage.rainbrand.com/storage/v1/object/public/public-assets/brand-guidelines/strava/794d63d7-f874-595b-9c95-3308966939eb/images/f413863f-3b92-4ba5-95c8-f91c33f4a20b.webp" alt="Strava: runners laughing mid-race"></div><div><img src="https://storage.rainbrand.com/storage/v1/object/public/public-assets/brand-guidelines/strava/794d63d7-f874-595b-9c95-3308966939eb/images/5c0717fe-157b-4cc2-ad62-49befee5e53f.webp" alt="Strava: runner with arms up"></div></div>
+        <div class="body"><h3>Strava</h3><div class="chips"><i style="background:#FC5200"></i><i style="background:#0B1527"></i><i style="background:#FFD800"></i></div><p>Effort as celebration. Sweat and grins, the numbers as a reason to cheer, community over solitude.</p></div></div>
+      <div class="ref"><div class="pics"><div><img src="https://storage.rainbrand.com/storage/v1/object/public/public-assets/brand-guidelines/mailchimp/b59e1286-588b-5afa-9a18-71148ea12650/images/aed044e4-2e36-404c-a27e-6161f41652ec.webp" alt="Mailchimp: playful line illustration on cream" style="object-fit:contain;background:#FAF0D2"></div><div><img src="https://storage.rainbrand.com/storage/v1/object/public/public-assets/brand-guidelines/mailchimp/b59e1286-588b-5afa-9a18-71148ea12650/images/c24e7748-2355-49f3-bbad-b32e84ea41d9.webp" alt="Mailchimp: hand-made pattern"></div></div>
+        <div class="body"><h3>Mailchimp</h3><div class="chips"><i style="background:#FFE01B"></i><i style="background:#241C15"></i><i style="background:#fff"></i></div><p>Wit inside a serious tool. A confident yellow and a sense of humor, without losing credibility.</p></div></div>
+    </div>
+    <div class="shared">What we borrow: Patagonia's weather, Rivian's one bright color, Airbnb's togetherness, Oura's warm health data, Strava's celebrated effort, Mailchimp's humor. None of them try to look expensive.</div>
+  </section>
+
+  <section id="color">
+    <div class="label">03 · Color</div>
+    <h2>Clear day.</h2>
+    <p class="abstract">Move the clock from 5 a.m. to late morning. Brass gold becomes sunlight, and a daylight blue takes over from gunmetal and navy. Paper, ink and ember stay where they are.</p>
+
+    <div class="swatches">
+      <div class="sw"><div class="c" style="background:#FAF7F2;box-shadow:inset 0 0 0 1px var(--hair)">Aa</div><div class="m"><b>Paper</b>#FAF7F2 · main ground<br><span class="tag kept">Kept</span></div></div>
+      <div class="sw"><div class="c" style="background:#F3EBDD">Aa</div><div class="m"><b>Oat</b>#F3EBDD · warm section ground<br><span class="tag new">New</span></div></div>
+      <div class="sw"><div class="c" style="background:#1D1B18;color:#F5F1E8">Aa</div><div class="m"><b>Ink</b>#1D1B18 · text<br><span class="tag kept">Kept</span></div></div>
+      <div class="sw"><div class="c" style="background:#F6B53A">Aa</div><div class="m"><b>Sun</b>#F6B53A · signature fill, buttons<br><span class="tag repl">Replaces gold #C9A14E</span></div></div>
+      <div class="sw"><div class="c" style="background:#1B4560;color:#F5F1E8">Aa</div><div class="m"><b>Lake</b>#1B4560 · dark ground, links<br><span class="tag repl">Replaces navy and gunmetal</span></div></div>
+      <div class="sw"><div class="c" style="background:#C6E0EE;color:#1B4560">Aa</div><div class="m"><b>Sky</b>#C6E0EE · light fill, good news<br><span class="tag new">New</span></div></div>
+      <div class="sw"><div class="c" style="background:#FAF7F2;color:#6B4400;box-shadow:inset 0 0 0 1px var(--hair)">Aa</div><div class="m"><b>Sun text</b>#6B4400 · gold words on light<br><span class="tag repl">Replaces text gold</span></div></div>
+      <div class="sw"><div class="c" style="background:#A4452C;color:#fff">Aa</div><div class="m"><b>Ember</b>#A4452C · hazard only<br><span class="tag kept">Kept</span></div></div>
+    </div>
+    <div class="retired">
+      <span class="small">Retired as brand surfaces:</span>
+      <span class="r"><i style="background:#333E48"></i>Gunmetal</span>
+      <span class="r"><i style="background:#15171C"></i>Graphite</span>
+      <span class="r"><i style="background:#46555F"></i>Steel</span>
+      <span class="r"><i style="background:#C9A14E"></i>Brass gold</span>
+      <span class="r"><i style="background:#252B3D"></i>Navy (night use only)</span>
+    </div>
+
+    <div class="compare">
+      <span class="small">Now</span>
+      <div class="bar"><i style="flex:48;background:#FAF7F2;box-shadow:inset 0 0 0 1px var(--hair)"></i><i style="flex:14;background:#1D1B18"></i><i style="flex:18;background:#252B3D"></i><i style="flex:12;background:#333E48"></i><i style="flex:6;background:#C9A14E"></i><i style="flex:2;background:#A4452C"></i></div>
+      <span class="small">Clear day</span>
+      <div class="bar"><i style="flex:46;background:#FAF7F2;box-shadow:inset 0 0 0 1px var(--hair)"></i><i style="flex:14;background:#F3EBDD"></i><i style="flex:12;background:#1D1B18"></i><i style="flex:11;background:#1B4560"></i><i style="flex:10;background:#F6B53A"></i><i style="flex:6;background:#C6E0EE"></i><i style="flex:1;background:#A4452C"></i></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:40px">
+      <div>
+        <h3>The day fade</h3>
+        <p class="small" style="margin-top:4px">Replaces the dawn fade. Same physics, dark above light, at 10 a.m. instead of 5.</p>
+        <div class="ramp" style="background:linear-gradient(180deg,#1B4560 0%,#3F78A0 38%,#9CC6E0 70%,#F3EBDD 100%)"></div>
+      </div>
+      <div>
+        <h3>Measured contrast</h3>
+        <table class="measure">
+          <tr><td><span class="pair" style="background:#FAF7F2;color:#1D1B18;box-shadow:inset 0 0 0 1px var(--hair)">Aa</span>Ink on paper</td><td>16.1 : 1</td></tr>
+          <tr><td><span class="pair" style="background:#F6B53A;color:#1D1B18">Aa</span>Ink on sun · primary button</td><td>9.5 : 1</td></tr>
+          <tr><td><span class="pair" style="background:#1B4560;color:#F5F1E8">Aa</span>Cream on lake</td><td>9.0 : 1</td></tr>
+          <tr><td><span class="pair" style="background:#FAF7F2;color:#6B4400;box-shadow:inset 0 0 0 1px var(--hair)">Aa</span>Sun text on paper</td><td>8.0 : 1</td></tr>
+          <tr><td><span class="pair" style="background:#C6E0EE;color:#1B4560">Aa</span>Lake on sky</td><td>7.4 : 1</td></tr>
+          <tr><td><span class="pair" style="background:#1B4560;color:#F6B53A">Aa</span>Sun on lake · 18px and up</td><td>5.6 : 1</td></tr>
+          <tr><td><span class="pair" style="background:#FAF7F2;color:#F6B53A;box-shadow:inset 0 0 0 1px var(--hair)">Aa</span>Sun on paper · never as text</td><td>1.7 : 1</td></tr>
+        </table>
+      </div>
+    </div>
+    <ul class="rules">
+      <li>Sun is a fill, a highlight and the primary button. On light grounds it never carries words; Sun text does.</li>
+      <li>Lake is the one dark ground. Cream text on it clears AAA.</li>
+      <li>Sky marks good news and progress, so Sun can stay rare in the data.</li>
+      <li>Ember stays hazard only. Nothing else in the palette is red or orange.</li>
+      <li>Arm's length: Sun is noon yellow, not MDVIP's orange #F97D2B and not golden-hour cream.</li>
+    </ul>
+  </section>
+
+  <section id="imagery">
+    <div class="label">04 · Imagery</div>
+    <h2>Daylight, together, mid-laugh.</h2>
+    <p class="abstract">Keep the sensation rule: the viewer should feel the cold water, the sun, the climb. Change three defaults: full daylight instead of dawn, people together instead of alone, and joy welcome as the subject.</p>
+    <ul class="rules">
+      <li>Late morning to midday light, blue sky, true color. No dawn silhouettes, no sunsets.</li>
+      <li>Two or more people in most frames: partners, friends, kids, grandkids.</li>
+      <li>The laugh, the splash, the bite of mango. Candid, nobody performing for the camera.</li>
+      <li>Color comes from the world: jackets, food, boats, boards.</li>
+      <li>Ages 45 to 70 with lived-in faces, in good ordinary places. No planes, pools, resorts or jewelry.</li>
+    </ul>
+
+    <h3 style="margin-top:44px">Keep from our library</h3>
+    <div class="gallery">
+      <figure><div><img src="img/keep-oaxaca.jpg" alt=""></div><figcaption>Oaxaca market</figcaption></figure>
+      <figure><div><img src="img/keep-crew.jpg" alt=""></div><figcaption>Ski hut, friends</figcaption></figure>
+      <figure><div><img src="img/keep-rain.jpg" alt=""></div><figcaption>Rain, father and daughter</figcaption></figure>
+      <figure><div><img src="img/keep-father.jpg" alt=""></div><figcaption>Father and baby</figcaption></figure>
+      <figure><div><img src="img/keep-kitchen.jpg" alt=""></div><figcaption>Kitchen, after the hike</figcaption></figure>
+      <figure><div><img src="img/keep-breakfast.jpg" alt=""></div><figcaption>Breakfast, friends</figcaption></figure>
+      <figure><div><img src="img/keep-cresting.jpg" alt=""></div><figcaption>Cresting · cast skews 30s</figcaption></figure>
+      <figure><div><img src="img/keep-sea.jpg" alt=""></div><figcaption>Morning swim · cast skews 30s</figcaption></figure>
+    </div>
+
+    <h3 style="margin-top:44px">Retire</h3>
+    <div class="gallery">
+      <figure><div><img src="img/cold-pilot.jpg" alt=""></div><figcaption>Private plane</figcaption></figure>
+      <figure><div><img src="img/cold-pool.jpg" alt=""></div><figcaption>Infinity pool</figcaption></figure>
+      <figure><div><img src="img/cold-resort.jpg" alt=""></div><figcaption>Resort</figcaption></figure>
+      <figure><div><img src="img/cold-ring.jpg" alt=""></div><figcaption>Gold ring</figcaption></figure>
+      <figure><div><img src="img/cold-dawn.jpg" alt=""></div><figcaption>Dawn silhouette</figcaption></figure>
+      <figure><div><img src="img/cold-surfer.jpg" alt=""></div><figcaption>Low-sun silhouette</figcaption></figure>
+      <figure><div><img src="img/cold-overlook.jpg" alt=""></div><figcaption>Alone above the fog</figcaption></figure>
+      <figure><div><img src="img/cold-kitchen.jpg" alt=""></div><figcaption>Alone, after dark</figcaption></figure>
+    </div>
+
+    <h3 style="margin-top:44px">Next shots</h3>
+    <ol class="shotlist">
+      <li>Two friends in their fifties laughing on a chairlift, bluebird day, one jacket sun yellow, one lake blue.</li>
+      <li>A father in his late forties and his teenage daughter jumping off a dock together into an alpine lake at noon.</li>
+      <li>Four friends in their fifties on a wildflower trail, one turned back mid-story, the rest cracking up.</li>
+      <li>A couple in their early sixties on bikes along a coast road, she standing on the pedals and grinning.</li>
+      <li>Three generations in a sunlit kitchen after a hike: coffee, a story told with hands, a kid stealing fruit.</li>
+      <li>A woman in her fifties running into the surf with a longboard, her grandchild shrieking beside her.</li>
+    </ol>
+    <p class="note">These six are written and ready to generate. The image tool on my side is failing with a rejected API key, so they are not rendered yet. Everything on this page uses existing Aleron photos or the reference brands' own imagery.</p>
+  </section>
+
+  <section id="applied">
+    <div class="label">05 · Before and after</div>
+    <h2>Same product, clear day.</h2>
+    <p class="abstract">The landing keeps its headline and changes the photo, color and button. The app and card are simplified concepts built from the same content, so read them for temperature, not completeness.</p>
+
+    <h3 style="margin-top:36px">The landing</h3>
+    <div class="ba">
+      <div class="before"><div class="k">Now</div><img src="img/b-landing.jpg" alt="Current landing: runner at dawn, gunmetal weave, Apply button"></div>
+      <div><div class="k">Clear day</div>
+        <div class="frame landwrap"><div class="land">
+          <div class="txt">
+            <div class="nav"><span class="lockup">aleron<sup>MD</sup></span></div>
+            <div>
+              <h4>Your best days are still ahead.</h4>
+              <div class="cta"><a class="btn sun" href="#applied">Talk with us</a><a class="btn line" href="#applied">See how it works</a></div>
+            </div>
+          </div>
+          <div class="pic"><img src="img/keep-oaxaca.jpg" alt="Couple in their sixties laughing over fresh mango at a market"></div>
+        </div></div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:48px">The app</h3>
+    <div class="ba">
+      <div class="before"><div class="k">Now</div><img src="img/b-app.jpg" alt="Current app in navy"></div>
+      <div><div class="k">Clear day</div>
+        <div class="frame"><div class="app">
+          <div class="row1"><span class="lockup">aleron<sup>MD</sup></span><span class="who"><i>DP</i>David Park</span></div>
+          <h5>Good morning, David.</h5>
+          <div class="meta">April draw · 104 markers · reviewed June 12</div>
+          <div class="one"><div class="l">The one thing this quarter</div><div class="t">Keep the statin where it is. Nothing else changes.</div><a href="#applied">See the why</a></div>
+          <div class="two">
+            <div class="card">
+              <div class="lab"><span>ApoB</span><span class="num">78 <small>mg/dL</small></span><span class="chg">down from 96</span></div>
+              <div class="lab"><span>LDL-C</span><span class="num">98 <small>mg/dL</small></span><span class="chg">down from 121</span></div>
+              <div class="lab"><span>hsCRP</span><span class="num">1.9 <small>mg/L</small></span><span class="chg haz">retest in 6 weeks</span></div>
+            </div>
+            <div class="card">
+              <div class="l">Dr. Chen · Tuesday</div>
+              <div class="v">Nothing needed from you this month. Enjoy the snow with Maya.</div>
+              <svg class="course" viewBox="0 0 200 60" preserveAspectRatio="none" aria-label="VO2 max rising"><path d="M0 50 C60 48 90 40 120 30 S180 12 200 8" fill="none" stroke="#1B4560" stroke-width="2.5"/><circle cx="120" cy="30" r="5" fill="#F6B53A" stroke="#1B4560" stroke-width="1.5"/></svg>
+              <div class="l">VO2 max 41.2 · you are here</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:48px">The member card</h3>
+    <div class="ba">
+      <div class="before"><div class="k">Now</div><img src="img/b-card.jpg" alt="Current navy member card"></div>
+      <div><div class="k">Clear day</div>
+        <div class="frame"><div class="cardstage">
+          <div class="mcard s"><span class="lockup">aleron<sup>MD</sup></span><div><div class="nm">David Park</div><div class="since">Member since 2026</div></div><span class="dot"></span></div>
+          <div class="mcard l"><span class="lockup">aleron<sup>MD</sup></span><div><div class="nm">David Park</div><div class="since">Member since 2026</div></div><span class="dot"></span></div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="decisions">
+    <div class="label">Your calls</div>
+    <h2>Three decisions move this forward.</h2>
+    <div class="decide">
+      <div><b>Direction.</b> Adopt Clear day: late-morning light, Sun and Lake in place of brass gold and gunmetal. If yes, I fold it into the brand deck color, photography and application sections.</div>
+      <div><b>The button.</b> "Apply" reads as a gate, and our leads are inquiries. I used "Talk with us." The final words are a product call.</div>
+      <div><b>Imagery.</b> Render the six next shots once the image key is fixed, then retire the eight cold frames from the deck.</div>
+    </div>
+  </section>
+
+  <footer>Reference imagery belongs to Patagonia, Rivian, Airbnb, Oura, Strava and Mailchimp, shown for internal study only. Aleron photos are from our existing library.</footer>
+</div>
+</body>
+</html>
